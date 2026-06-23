@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servlets & Web Architecture Study Guide</title>
+  <style>
+    :root { color-scheme: light; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #eef2ff; color: #102a43; }
+    * { box-sizing: border-box; }
+    body { margin: 0; display: flex; min-height: 100vh; }
+    nav { position: fixed; left: 0; top: 0; bottom: 0; width: 300px; padding: 28px 20px; background: linear-gradient(180deg, #0f172a 0%, #2563eb 100%); color: #eef2ff; overflow-y: auto; }
+    nav h1 { margin: 0 0 12px; font-size: 1.5rem; }
+    nav p { margin: 0 0 20px; opacity: 0.9; line-height: 1.6; }
+    nav a { display: block; color: #e2e8f0; text-decoration: none; margin: 8px 0; padding: 8px 10px; border-radius: 8px; transition: all 0.2s ease; }
+    nav a:hover { background: rgba(238, 242, 255, 0.15); transform: translateX(4px); }
+    main { margin-left: 300px; padding: 34px; width: calc(100% - 300px); }
+    section { margin-bottom: 28px; background: #ffffff; border-radius: 18px; box-shadow: 0 22px 60px rgba(15, 23, 42, 0.09); padding: 28px; }
+    section h2 { margin-top: 0; color: #0f172a; }
+    h3 { color: #1d4ed8; }
+    p, li { line-height: 1.75; margin: 0 0 14px; }
+    ul, ol { margin: 0 0 18px 24px; }
+    .panel { background: #f8fbff; border-left: 4px solid #38bdf8; padding: 16px 18px; border-radius: 12px; margin: 18px 0; }
+    .tip { background: #ecfdf5; border-left-color: #22c55e; }
+    .warning { background: #fffbeb; border-left-color: #f59e0b; }
+    .code { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 12px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.95rem; }
+    .image-block { margin: 18px 0; text-align: center; }
+    .image-block img { max-width: 100%; border-radius: 14px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12); }
+    .caption { font-size: 0.95rem; color: #475569; margin-top: 10px; }
+    .small { color: #475569; font-size: 0.95rem; }
+    @media (max-width: 960px) { body { flex-direction: column; } nav { position: relative; width: 100%; height: auto; } main { margin-left: 0; width: 100%; padding: 20px; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>Servlets Study Guide</h1>
+    <p>Exact note content plus images and extra points for clear understanding.</p>
+    <a href="#architecture">Client-Server Architecture</a>
+    <a href="#url">URL — Definition & Parts</a>
+    <a href="#protocol">Protocol</a>
+    <a href="#domain">Domain & IP Address</a>
+    <a href="#resource-path">Resource Path</a>
+    <a href="#query-parameters">Query Parameters</a>
+    <a href="#domain-hierarchy">Domain Name Hierarchy</a>
+    <a href="#tld">Top Level Domain</a>
+    <a href="#sld">Second Level Domain</a>
+    <a href="#subdomain">Subdomain</a>
+    <a href="#add-server">Add Server in Eclipse</a>
+  </nav>
+  <main>
+    <section id="architecture">
+      <h2>Client-Server Architecture</h2>
+      <div class="image-block">
+        <img src="assets/image1.png" alt="Client-Server Architecture diagram" />
+        <div class="caption">Image 1: Client-Server architecture with web server, application server, and database server.</div>
+      </div>
+      <p><strong>URL</strong></p>
+      <div class="panel small">
+        <ul>
+          <li>It stands for Uniform Resource Locator.</li>
+          <li>URL is the unique address used to access specific resources (web pages, images, files) on the internet.</li>
+          <li>URLs are essential because they uniquely identify and provide access to resources on the internet.</li>
+          <li>Whether it is a web page, an image, a file or an API end point, URLs specify the exact location of the resource.</li>
+        </ul>
+      </div>
+      <div class="code">http://www.flipkart.com/electronics/mobile/iphone/?id=1248&color=orange</div>
+      <p class="small">Protocol / Domain Name / Resource Path / Query parameters</p>
+      <div class="panel warning">
+        <strong>Note:</strong> HTTP is for web pages and websites (hyperlink), SMTP is for mailing services, FTP is for file sharing.
+      </div>
+      <div class="code">jdbc:mysql://localhost:3306/db.name?user=root&password=tiger</div>
+      <p class="small">Protocol / Subprotocol / Domain name for local server / Resource path / Query parameters</p>
+    </section>
+    <section id="url">
+      <h2>URL — Components</h2>
+      <p>An URL consists of 5 major parts, they are <strong>Protocol</strong>, <strong>Domain</strong>, <strong>Port number</strong>, <strong>Resource path</strong> and <strong>Query parameters</strong>.</p>
+    </section>
+    <section id="protocol">
+      <h2>1. Protocol</h2>
+      <p>Defines what type of data is getting transferred over the network.</p>
+      <ul>
+        <li>http is used to transfer web contents such as markups.</li>
+        <li>SMTP is used to send emails.</li>
+        <li>FTP is used for file transfer etc.</li>
+      </ul>
+      <div class="tip panel">
+        <strong>Extra point:</strong> The protocol tells the browser or client which rules to use for communication. For web pages, HTTP or HTTPS is almost always used.
+      </div>
+    </section>
+    <section id="domain">
+      <h2>2. Domain</h2>
+      <p>It is a globally unique name purchased by any company or organization under which the company website can be displayed.</p>
+      <p>These names are typically mapped to IP addresses of a computer or a device.</p>
+      <h3>IP Address</h3>
+      <p>It is a unique identification given to every computer or a device. This helps the device to uniquely be identified on a network.</p>
+      <div class="tip panel">
+        <strong>Extra point:</strong> Domains are easier to remember than IP addresses. The Domain Name System (DNS) translates domain names into IP addresses for you.
+      </div>
+    </section>
+    <section id="resource-path">
+      <h2>3. Resource Path</h2>
+      <p>While the port number identifies the server running on an IP address, the path specifies the application and its file/resource/process that should be invoked or called.</p>
+      <div class="code">
+http://localhost:8080/shopping-app/home-user?name=john&age=34
+      </div>
+      <p class="small">In this example, <code>/shopping-app</code> is the application name and <code>/home-user</code> is the resource path.</p>
+    </section>
+    <section id="query-parameters">
+      <h2>4. Query Parameters</h2>
+      <p>Query parameters are key-value pairs added to the end of a URL to convey information to the server.</p>
+      <p>They follow the <strong>?</strong> symbol in the URL and are separated by <strong>&amp;</strong> if there are multiple parameters.</p>
+      <div class="code">?name=John&amp;age=34</div>
+      <p class="small">This example contains two query parameters: name and age.</p>
+      <div class="tip panel">
+        <strong>Extra point:</strong> Query parameters are often used to filter, search, or send additional data from the browser to the server without changing the path.
+      </div>
+    </section>
+    <section id="domain-hierarchy">
+      <h2>Domain Name Hierarchy</h2>
+      <div class="image-block">
+        <img src="assets/image3.png" alt="Domain Names Hierarchy diagram" />
+        <div class="caption">Image 3: Domain names hierarchy with top-level domain, second-level domain, and example names.</div>
+      </div>
+      <p>The domain name hierarchy is the structured way of organizing domain names on the internet. It follows a tree-like structure with different levels.</p>
+    </section>
+    <section id="tld">
+      <h2>Top Level Domain (TLD)</h2>
+      <p>Specifies the organization type such as:</p>
+      <ul>
+        <li><code>.org</code> for non-profitable organizations</li>
+        <li><code>.com</code> for commercial organizations</li>
+        <li><code>.io</code> for tech startups</li>
+        <li><code>.in</code> (India), <code>.us</code> (United States), <code>.uk</code> (United Kingdom) etc.</li>
+      </ul>
+      <div class="tip panel">
+        <strong>Extra point:</strong> Country-specific TLDs are used to show regional presence, while generic TLDs describe the type of organization.
+      </div>
+    </section>
+    <section id="sld">
+      <h2>Second Level Domain (SLD)</h2>
+      <p>It is a unique name purchased by a company or organization.</p>
+      <p><strong>Examples:</strong> google, amazon, netflix.</p>
+    </section>
+    <section id="subdomain">
+      <h2>Subdomain</h2>
+      <div class="image-block">
+        <img src="assets/image4.png" alt="Subdomain explanation and Eclipse server setup" />
+        <div class="caption">Image 4: Subdomain structure and steps to add a server in Eclipse IDE.</div>
+      </div>
+      <p>It is unique names given to each application running under a second level domain.</p>
+      <p>Examples include <code>docs.google.com</code>, <code>mail.google.com</code>, <code>affiliate.flipkart.com</code>, <code>seller.flipkart.com</code>.</p>
+    </section>
+    <section id="add-server">
+      <h2>Steps to Add Server to the Eclipse IDE</h2>
+      <ol>
+        <li>On the top right corner of the IDE, click on Search button.</li>
+        <li>Search for "Servers" and click on Enter.</li>
+        <li>In the "Servers" tab, click on the option "Click this link to create a new server".</li>
+        <li>In the 1st dialogue box, select the server (Apache Tomcat v9.0) and click on Next.</li>
+        <li>In the 2nd dialogue box click on "Browse" button and specify the path of the destination folder where Tomcat server is downloaded.</li>
+        <li>Click on Finish.</li>
+      </ol>
+      <div class="tip panel">
+        <strong>Extra point:</strong> Adding a server in Eclipse makes it easy to deploy and run web applications directly from the IDE.
+      </div>
+    </section>
+  </main>
+</body>
+</html>

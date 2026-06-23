@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete JDBC & JAR Notes</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.7;
+      color: #1a1a1a;
+      background: #f5f7fa;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      display: flex;
+      min-height: 100vh;
+    }
+    nav {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 320px;
+      height: 100vh;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 30px 20px;
+      overflow-y: auto;
+      box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+    }
+    nav h1 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+    nav p {
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+      color: #e0e7ff;
+    }
+    nav a {
+      display: block;
+      color: #e0e7ff;
+      text-decoration: none;
+      margin: 10px 0;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    nav a:hover {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      transform: translateX(4px);
+    }
+    main {
+      margin-left: 320px;
+      padding: 40px;
+      max-width: 1000px;
+      flex: 1;
+    }
+    section {
+      margin-bottom: 50px;
+      padding: 32px;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      border-left: 5px solid #2563eb;
+    }
+    section h2 {
+      color: #1e40af;
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      border-bottom: 2px solid #dbeafe;
+      padding-bottom: 12px;
+    }
+    section h3 {
+      color: #2563eb;
+      margin-top: 20px;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+    section h4 {
+      color: #3b82f6;
+      margin-top: 16px;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+    p, li, dt, dd {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      line-height: 1.8;
+    }
+    ul, ol {
+      margin-left: 32px;
+      margin-bottom: 16px;
+    }
+    li {
+      margin-bottom: 10px;
+    }
+    .explanation {
+      margin-left: 20px;
+      padding-left: 16px;
+      border-left: 3px solid #3b82f6;
+      background: #f0f9ff;
+      padding-top: 8px;
+      padding-bottom: 8px;
+      padding-right: 12px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+    }
+    .code-block {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 16px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .diagram {
+      background: #f0f9ff;
+      border: 2px solid #0ea5e9;
+      padding: 18px;
+      border-radius: 8px;
+      margin: 18px 0;
+      font-family: 'Courier New', monospace;
+      overflow-x: auto;
+    }
+    .highlight {
+      background: #fef08a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .note {
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      padding: 16px;
+      margin: 16px 0;
+      border-radius: 6px;
+    }
+    .warning {
+      background: #fef3c7;
+      border-left: 4px solid #d97706;
+      padding: 16px;
+      margin: 16px 0;
+      border-radius: 6px;
+    }
+    .extra-point {
+      background: #e6ffed;
+      border: 2px solid #10b981;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 18px;
+    }
+    .extra-point strong {
+      color: #047857;
+    }
+    dt {
+      font-weight: 700;
+      color: #1e40af;
+      margin-top: 10px;
+    }
+    dd {
+      margin-left: 20px;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+    .step {
+      background: #f8fafc;
+      padding: 16px;
+      margin: 12px 0;
+      border-left: 4px solid #0ea5e9;
+      border-radius: 4px;
+    }
+    .step strong {
+      color: #2563eb;
+    }
+    @media (max-width: 900px) {
+      body {
+        flex-direction: column;
+      }
+      nav {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+      }
+      main {
+        margin-left: 0;
+        padding: 20px;
+      }
+      section {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>📚 JDBC & JAR</h1>
+    <p>Complete study notes - every line explained</p>
+    <a href="#page1">Advanced Java</a>
+    <a href="#page2">JAR Files</a>
+    <a href="#page3">Export JAR</a>
+    <a href="#page4">Add JAR</a>
+    <a href="#page5">JDBC Overview</a>
+    <a href="#page6">JDBC Packages</a>
+    <a href="#page7">JDBC Steps</a>
+    <a href="#page8">Step 1 & 2</a>
+    <a href="#page9">Step 3 & 4</a>
+    <a href="#page10">Step 5 & 6</a>
+    <a href="#page11">DriverManager</a>
+    <a href="#page12">API & Architecture</a>
+    <a href="#page13">PreparedStatement</a>
+    <a href="#page14">Properties File</a>
+    <a href="#page15">Advantages</a>
+    <a href="#page16">Read Properties</a>
+    <a href="#page17">Final Notes</a>
+    <a href="#page18">Extra Points</a>
+  </nav>
+
+  <main>
+    <!-- PAGE 1: Advanced Java Concepts -->
+    <section id="page1">
+      <h2>1️⃣ Concepts Covered in Advanced Java</h2>
+      
+      <h3>* Concepts covered in Advanced Java:</h3>
+      <p class="explanation">This is the page header. It means the notes will cover topics beyond core Java, especially Java enterprise technologies.</p>
+
+      <h3>J2EE</h3>
+      <p><span class="highlight">J2EE</span> refers to Java 2 Platform, Enterprise Edition.</p>
+      <p class="explanation">This is the older name for Java enterprise APIs used for web and distributed applications. It's the foundation for enterprise-level Java development.</p>
+
+      <h3>Java APIs:</h3>
+      <p class="explanation">This line introduces the Java APIs used in enterprise Java programs. These are standardized interfaces and classes that developers use to build real-world applications.</p>
+
+      <h4>1) JDBC (Java Database Connectivity) → Database</h4>
+      <p><span class="highlight">JDBC</span> is the standard Java API for connecting Java programs to databases.</p>
+      <p class="explanation">The arrow means JDBC is the layer that communicates with the database. It acts as a bridge between your Java code and the actual database system.</p>
+
+      <h4>2) Servlet (Server side programming) → UI</h4>
+      <p><span class="highlight">Servlet</span> is a Java API for writing server-side code.</p>
+      <p class="explanation">The note says it is used for UI, because servlets are often the backend that generates web pages or handles requests from a browser. Servlets process HTTP requests and generate dynamic responses.</p>
+
+      <h3>Java Frameworks:</h3>
+      <p class="explanation">This introduces frameworks that make enterprise Java development easier. Frameworks provide pre-built components and patterns for common tasks.</p>
+
+      <h4>3) Hibernate → Database</h4>
+      <p><span class="highlight">Hibernate</span> is an ORM (Object Relational Mapping) framework.</p>
+      <p class="explanation">It helps Java objects talk to the database without writing raw SQL for everything. Instead of manual SQL queries, Hibernate maps database tables to Java objects automatically.</p>
+
+      <h4>4) Spring → Infrastructure management</h4>
+      <p><span class="highlight">Spring</span> is a framework for managing application infrastructure.</p>
+      <p class="explanation">It handles dependency injection, transactions, security, and web layers. Spring provides a comprehensive ecosystem for building enterprise applications.</p>
+
+      <h4>Spring core</h4>
+      <p class="explanation">The fundamental part of Spring that handles dependency injection and application context. It manages object creation and lifecycle in your application.</p>
+
+      <h4>Spring MVC</h4>
+      <p class="explanation">The web layer of Spring used to build Model-View-Controller applications. It separates concerns into Model (data), View (UI), and Controller (logic).</p>
+
+      <h4>Spring Boot (RESTful APIs)</h4>
+      <p class="explanation">A Spring project that simplifies application setup and is commonly used for building REST APIs. It provides auto-configuration and embedded servers for quick development.</p>
+
+      <h3>Diagram: Three-Tier Architecture</h3>
+      <div class="diagram">
+        <strong>Left box: HTML, CSS, JS</strong><br/>
+        These are presentation technologies used in the browser, part of the UI layer.
+        <br/><br/>
+        <strong>Middle vertical box: SERVLET</strong><br/>
+        Shows the servlet acting as the middleware/API layer between UI and database.
+        <br/><br/>
+        <strong>Right vertical box: JDBC</strong><br/>
+        Shows JDBC acting as the API layer to the database.
+        <br/><br/>
+        <strong>Right-most cylinder: MySql, Oracle, MsSql</strong><br/>
+        These are example databases.
+        <br/><br/>
+        <strong>Bottom labels:</strong><br/>
+        UI → Presentation layer<br/>
+        (Middleware) Application layer → Where servlets run<br/>
+        Storage → Database layer
+      </div>
+      
+      <p class="explanation">This diagram shows the classic three-tier architecture with UI layer on the left, Application/middleware layer in the middle, and Database/storage on the right.</p>
+    </section>
+
+    <!-- PAGE 2: JAR Files -->
+    <section id="page2">
+      <h2>2️⃣ JAR Files</h2>
+      
+      <h3>JAR files</h3>
+      <p class="explanation">The title of this section is about JAR archive files. (The original notes mistakenly said TAR, but the content clearly refers to JAR.)</p>
+
+      <p><span class="highlight">JAR</span> stands for <strong>Java Archive</strong>.</p>
+      <p class="explanation">JAR is an archive format specifically designed for Java, built on the ZIP compression standard. It's the standard way to package Java code and resources.</p>
+
+      <h3>Definition</h3>
+      <p><span class="highlight">A JAR file is a type of archive file format used to bundle Java class files and resources into a single compressed file.</span></p>
+      <p class="explanation">This explains JAR files comprehensively. A JAR is frequently used to package Java application code and resources into one convenient package.</p>
+
+      <h3>Use Cases</h3>
+      <p><span class="highlight">JAR files are commonly used for packaging and distributing Java applications, libraries or components.</span></p>
+      <p class="explanation">JAR can package and distribute Java-related files. Whether you're shipping a complete application or a reusable library, JAR is the standard format.</p>
+
+      <h3>Compression</h3>
+      <p><span class="highlight">JAR files are compressed using the ZIP file format which reduces file size and facilitates faster transfer over networks.</span></p>
+      <p class="explanation">JAR files use ZIP compression internally, so they are smaller and easier to transfer. This is why JAR files often have much smaller file sizes than the uncompressed contents.</p>
+
+      <h3>Contents</h3>
+      <p><span class="highlight">A JAR file can contain multiple Java class files along with resources such as images, audio files, configuration files and other objects required by the application.</span></p>
+      <p class="explanation">This line explains that archives can bundle classes plus extra files needed by the app. Everything needed to run or use the application can be packaged together.</p>
+
+      <h3>Runtime Usage</h3>
+      <p><span class="highlight">JAR files can be added to the classpath of a Java application to make the classes and resources they contain accessible to the application at runtime. This allows Java programs to dynamically load and use classes from JAR files as needed.</span></p>
+      <p class="explanation">This explains why JAR files are useful: they become part of the runtime classpath and can be loaded dynamically. When you add a JAR to your project's classpath, Java can find and use all the classes inside it automatically.</p>
+
+      <div class="extra-point">
+        <strong>✓ Extra Point:</strong> JAR files are similar to ZIP files, and you can actually open them with any ZIP utility to inspect their contents. They follow a standard directory structure with a META-INF folder containing manifest files.
+      </div>
+    </section>
+
+    <!-- PAGE 3: Export JAR from Eclipse -->
+    <section id="page3">
+      <h2>3️⃣ Steps to Create a JAR File in Eclipse IDE</h2>
+      
+      <h3>Steps to create a JAR file in Eclipse IDE:</h3>
+      <p class="explanation">The heading begins the Eclipse export procedure. Follow these steps exactly to package your project as a JAR file.</p>
+
+      <div class="step">
+        <strong>Step 1: Right click on the project for which you want to create JAR file.</strong>
+        <p class="explanation">In Eclipse, you start by selecting the project in Package Explorer. Right-clicking opens the context menu with various options.</p>
+      </div>
+
+      <div class="step">
+        <strong>Step 2: Click on the "Export" option.</strong>
+        <p class="explanation">Then choose Export from the context menu. This opens the export wizard where you can select what type of file to create.</p>
+      </div>
+
+      <div class="step">
+        <strong>Step 3: In the first dialogue box select "Java → JAR file" and click on Next.</strong>
+        <p class="explanation">Choose the export wizard option for Java archive and continue. This tells Eclipse you want to create a JAR, not another file format.</p>
+      </div>
+
+      <div class="step">
+        <strong>Step 4: In the second dialogue box select the resources you want to export from the project selected.</strong>
+        <p class="explanation">Select the files/classes you want inside the JAR. You can check or uncheck specific files and folders to include or exclude them.</p>
+      </div>
+
+      <div class="step">
+        <strong>Step 5: After that enable the box from "Export java source files and resources".</strong>
+        <p class="explanation">Optionally include source files and other resources. If you enable this, the JAR will contain both compiled classes (.class files) and the original source code (.java files).</p>
+      </div>
+
+      <div class="step">
+        <strong>Step 6: Then select a destination folder where you want to store the JAR file created and click on Finish.</strong>
+        <p class="explanation">Choose output folder and finish export. Browse to select where you want the JAR file to be saved on your computer.</p>
+      </div>
+
+      <div class="extra-point">
+        <strong>✓ Extra Point:</strong> You can verify the JAR was created correctly by navigating to the destination folder and seeing the .jar file. You can also double-click the JAR file or open it with a ZIP utility to inspect its contents.
+      </div>
+    </section>
+
+    <!-- PAGE 4: Add JAR to Eclipse -->
+    <section id="page4">
+      <h2>4️⃣ Steps to Add a JAR File into the Current Project</h2>
+      
+      <h3>Steps to add a JAR file into the current project:</h3>
+      <p class="explanation">Now the notes explain how to use a JAR dependency in Eclipse. This is how you add external JARs (like MySQL driver) to your project.</p>
+
+      <div class="step">
+        <strong>Step 1: Right click on the project, click on Build Path ⇒ Configure Build Path.</strong>
+        <p class="explanation">Open project build path settings in Eclipse. The build path tells Eclipse where to find classes and libraries for your project.</p>
+      </div>
+
+      <div class="step">
+        <strong>Step 2: In the dialogue box click on the "Libraries" tab.</strong>
+        <p class="explanation">Manage library dependencies. This tab shows all the libraries and JAR files currently in your project's classpath.</p>
+      </div>
+
+      <div class="step">
+        <strong>Step 3: Select classpath if needed else skip.</strong>
+        <p class="explanation">Usually add to classpath; if not needed you can skip. In most cases, you want to add external JARs to the classpath so they're available for compilation and runtime.</p>
+      </div>
+
+      <div class="step">
+        <strong>Step 4: Then click on the "Add External JARS" option and select the JAR file from the destination folder.</strong>
+        <p class="explanation">Add the external JAR you exported or obtained. A file browser will open where you can navigate to the JAR file location.</p>
+      </div>
+
+      <div class="step">
+        <strong>Step 5: Then click on Apply and Close.</strong>
+        <p class="explanation">Save build path changes. Eclipse will now include this JAR in your project's classpath, making all classes in it available to your code.</p>
+      </div>
+
+      <div class="extra-point">
+        <strong>✓ Extra Point:</strong> After adding a JAR to the build path, you should see it appear in the "Referenced Libraries" folder in your project's Package Explorer in Eclipse.
+      </div>
+    </section>
+
+    <!-- PAGE 5: JDBC Overview -->
+    <section id="page5">
+      <h2>5️⃣ JDBC Overview</h2>
+      
+      <h3>JDBC</h3>
+      <p class="explanation">Title for the JDBC explanation section. JDBC is one of the most fundamental APIs in Java for any database-driven application.</p>
+
+      <h3>Definition</h3>
+      <p><span class="highlight">It stands for Java Database Connectivity.</span></p>
+      <p class="explanation">JDBC is the Java standard API for database access. Every Java developer working with databases uses JDBC or frameworks built on top of it.</p>
+
+      <h3>Purpose</h3>
+      <p><span class="highlight">It is an API which acts as a mediator / translator between the Java application and database.</span></p>
+      <p class="explanation">JDBC sits between application code and the database engine. It translates Java method calls into database commands and translates database results back to Java objects.</p>
+
+      <h3>Composition</h3>
+      <p><span class="highlight">JDBC provides a set of interfaces and classes using which we can connect and interact with the database.</span></p>
+      <p class="explanation">JDBC is not a concrete implementation by itself; it defines interfaces and classes that drivers implement. The actual implementation is provided by database vendors.</p>
+
+      <h3>Driver Requirement</h3>
+      <p><span class="highlight">But to connect with a specific database we need to mandatorily add the dedicated sub-class implementation provided by the respective database vendors (MySQL, Oracle ...).</span></p>
+      <p class="explanation">To use JDBC, you need a database driver JAR from the vendor. For example, MySQL provides mysql-connector-java.jar, Oracle provides ojdbc.jar, and so on. Without the driver, JDBC cannot communicate with the specific database.</p>
+
+      <div class="warning">
+        <strong>⚠️ Important:</strong> JDBC is just the interface specification. The actual driver implementation is database-specific. You must add the correct driver JAR for your database to your project's classpath.
+      </div>
+
+      <div class="extra-point">
+        <strong>✓ Extra Point:</strong> JDBC drivers are typically JAR files that you can download from the vendor's website or from Maven Central Repository. Popular databases have their own JDBC implementations.
+      </div>
+    </section>
+
+    <!-- PAGE 6: JDBC Packages and Classes -->
+    <section id="page6">
+      <h2>6️⃣ JRE System Library and JDBC Classes</h2>
+      
+      <h3>Java Runtime Package Structure</h3>
+      <p class="explanation">The JRE (Java Runtime Environment) includes several packages that are fundamental to JDBC:</p>
+
+      <ul>
+        <li><code>java.base</code> - The core Java package (foundation)</li>
+        <li><code>java.sql</code> - The main JDBC interfaces and classes</li>
+        <li><code>javax.sql</code> - Extended JDBC utilities and connection pooling</li>
+      </ul>
+
+      <h3>Key JDBC Classes and Interfaces</h3>
+      <p class="explanation">The diagram points to these essential JDBC classes:</p>
+
+      <dl>
+        <dt>Driver (I)</dt>
+        <dd>An interface that represents a database driver. Each database vendor provides an implementation of this interface.</dd>
+        
+        <dt>DriverManager (C)</dt>
+        <dd>A concrete class (not an interface) that manages database drivers and creates connections. The "C" indicates it's a class, not an interface.</dd>
+        
+        <dt>Connection (I)</dt>
+        <dd>An interface that represents an open connection to a database. You get a Connection object from DriverManager.</dd>
+        
+        <dt>Statement (I)</dt>
+        <dd>An interface for executing SQL queries. You create a Statement from a Connection object.</dd>
+        
+        <dt>ResultSet (I)</dt>
+        <dd>An interface that represents the results returned from a SELECT query. Contains methods to iterate through rows and retrieve column values.</dd>
+      </dl>
+
+      <div class="diagram">
+        <strong>Package Structure:</strong><br/>
+        java.sql<br/>
+        ├─ Driver (interface)<br/>
+        ├─ DriverManager (class)<br/>
+        ├─ Connection (interface)<br/>
+        ├─ Statement (interface)<br/>
+        ├─ PreparedStatement (interface)<br/>
+        ├─ ResultSet (interface)<br/>
+        └─ ... other classes
+      </div>
+
+      <p class="explanation">
+        <code>java.sql</code> and <code>javax.sql</code> are packages in the Java runtime.<br/>
+        <code>Driver</code>, <code>Connection</code>, <code>Statement</code>, <code>ResultSet</code> are major JDBC interfaces.<br/>
+        <code>DriverManager</code> is a JDBC class used to obtain connections.
+      </p>
+
+      <div class="extra-point">
+        <strong>✓ Extra Point:</strong> Notice that most JDBC types are interfaces (marked with "I"), not concrete classes. This design allows different database vendors to provide their own implementations while maintaining the same interface contract.
+      </div>
+    </section>
+
+    <!-- PAGE 7: JDBC Steps -->
+    <section id="page7">
+      <h2>7️⃣ JDBC Steps - The Standard Process</h2>
+      
+      <h3>* JDBC steps</h3>
+      <p class="explanation">A numbered list of the standard JDBC program steps. Every JDBC program follows this same basic pattern:</p>
+
+      <ol>
+        <li>
+          <strong>Load and register the Driver</strong><br/>
+          <div class="explanation">Load the database driver class so Java can use it. Register means tell JDBC which driver implementation to use. This makes the driver available to DriverManager.</div>
+        </li>
+        <li>
+          <strong>Establish the connection</strong><br/>
+          <div class="explanation">Open a connection to the database using URL, username, and password. This creates a session with the database.</div>
+        </li>
+        <li>
+          <strong>Create statement</strong><br/>
+          <div class="explanation">Build a Statement object for SQL execution. The Statement object is what you use to send SQL to the database.</div>
+        </li>
+        <li>
+          <strong>Execute the query</strong><br/>
+          <div class="explanation">Run SQL either as update (INSERT/UPDATE/DELETE) or select (SELECT). The database processes your SQL and returns results.</div>
+        </li>
+        <li>
+          <strong>Process the result</strong><br/>
+          <div class="explanation">Handle returned data or update counts. For SELECT queries, iterate through rows. For UPDATE/DELETE, check how many rows were affected.</div>
+        </li>
+        <li>
+          <strong>Close the connection</strong><br/>
+          <div class="explanation">Free the database resources. This is critical - always close connections when done to avoid resource leaks.</div>
+        </li>
+      </ol>
+
+      <div class="diagram">
+        <strong>JDBC Execution Flow:</strong><br/>
+        Load Driver → Register Driver → Get Connection → Create Statement → Execute SQL → Process Result → Close Connection
+      </div>
+
+      <div class="extra-point">
+        <strong>✓ Extra Point:</strong> These 6 steps are the foundation of every JDBC program. Even complex applications follow this basic pattern, though they may wrap it in frameworks or utility classes.
+      </div>
+    </section>
+
+    <!-- PAGE 8: Step-1 and Step-2 -->
+    <section id="page8">
+      <h2>8️⃣ Step-1 and Step-2: Loading and Connecting</h2>
+      
+      <h3>Step-1: Load and Register the Driver</h3>
+      <p class="explanation">The code under this step shows the driver loading:</p>
+
+      <div class="code-block">
+Driver d = new com.mysql.cj.jdbc.Driver();<br/>
+DriverManager.registerDriver(d);
+      </div>
+
+      <h4>Line-by-line breakdown:</h4>
+      <p><code>Driver d = new com.mysql.cj.jdbc.Driver();</code></p>
+      <p class="explanation">Here a Driver object is created from the MySQL JDBC driver class. <code>com.mysql.cj.jdbc.Driver</code> is the concrete MySQL driver implementation (provided by MySQL). The "cj" stands for "Connector/J" which is MySQL's JDBC driver.</p>
+
+      <p><code>DriverManager.registerDriver(d);</code></p>
+      <p class="explanation">The driver object is registered with DriverManager, letting JDBC know about it. After this line, DriverManager knows how to create MySQL connections. In modern Java (8+), this registration often happens automatically, but the explicit registration is shown here.</p>
+
+      <h3>Step-2: Establish the Connection</h3>
+      <p class="explanation">The next code line is connection creation:</p>
+
+      <div class="code-block">
+Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306", "root", "root");
+      </div>
+
+      <h4>Breaking down this line:</h4>
+      <p><code>DriverManager.getConnection(...)</code></p>
+      <p class="explanation">This method opens a database connection. DriverManager finds the registered driver that can handle your database URL and uses it to create a connection. It returns a Connection object.</p>
+
+      <p><code>"jdbc:mysql://localhost:3306"</code></p>
+      <p class="explanation">This is the JDBC URL. Let's break it down:</p>
+      <ul>
+        <li><code>jdbc:</code> = protocol for JDBC (standard prefix for all JDBC URLs)</li>
+        <li><code>mysql:</code> = database type/subprotocol (tells JDBC which driver to use)</li>
+        <li><code>//localhost</code> = the database server host (localhost means this computer)</li>
+        <li><code>:3306</code> = the MySQL port (3306 is the default MySQL port)</li>
+      </ul>
+
+      <p><code>"root"</code> (1st) = username for database authentication</p>
+      <p><code>"root"</code> (2nd) = password for database authentication</p>
+
+      <h3>URL Components Explained</h3>
+      <p class="explanation">A note is added that labels each part:</p>
+      <div class="diagram">
+        <strong>JDBC URL Structure:</strong><br/>
+        jdbc:mysql://localhost:3306/myDatabase<br/>
+        │    │     │         │    │   └─ Database name (optional)<br/>
+        │    │     │         │    └─ Port number<br/>
+        │    │     │         └─ Host name<br/>
+        │    │     └─ Protocol/Subprotocol<br/>
+        │    └─ Database type<br/>
+        └─ JDBC prefix<br/>
+        <br/>
+        Username: "root"<br/>
+        Password: "root"
+      </div>
+
+      <p class="explanation">This breaks down the JDBC URL and login details into their component parts. Understanding each part is crucial for configuring database connections correctly.</p>
+
+      <div class="extra-point">
+        <strong>✓ Extra Point:</strong> The port 3306 is standard for MySQL, but if your MySQL server is running on a different port, change it in the URL. Different databases have different default ports: Oracle=1521, PostgreSQL=5432, MSSQL=1433.
+      </div>
+    </section>
+
+    <!-- PAGE 9: Step-3 and Step-4 -->
+    <section id="page9">
+      <h2>9️⃣ Step-3 and Step-4: Creating and Executing Statements</h2>
+      
+      <h3>Step-3: Create Statement</h3>
+
+      <div class="code-block">
+Statement st = conn.createStatement();
+      </div>
+
+      <h4>Line explanation:</h4>
+      <p><code>Statement st = conn.createStatement();</code></p>
+      <p class="explanation">This creates a Statement object from the open connection. The Statement object is what you use to execute SQL queries. You call methods on this object to send SQL to the database.</p>
+
+      <p class="explanation">Statement is used to execute SQL. It's the primary interface for sending queries to the database and receiving results.</p>
+
+      <h3>Step-4: Execute the Query</h3>
+      <p class="explanation">There are two different actions depending on the type of SQL:</p>
+
+      <h4>For DML (Data Manipulation Language):</h4>
+      <div class="code-block">
+// DML<br/>
+int noOfRowsAffected = st.executeUpdate("DML query");
+      </div>
+
+      <p class="explanation">
+        <code>executeUpdate()</code> is used for DML/DDL statements like INSERT, UPDATE, DELETE, and CREATE TABLE.<br/>
+        It returns the number of rows changed by the operation.<br/>
+        For example, if you UPDATE 5 rows, this returns 5.
+      </p>
+
+      <h4>For DQL (Data Query Language):</h4>
+      <div class="code-block">
+// DQL<br/>
+ResultSet rs = st.executeQuery("DQL query");
+      </div>
+
+      <p class="explanation">
+        <code>executeQuery()</code> is used for SELECT statements.<br/>
+        It returns a ResultSet object containing rows from the query.<br/>
+        You use methods like next(), getString(), getInt() on the ResultSet to retrieve data.
+      </p>
+
+      <h3>DML vs DQL</h3>
+      <div class="diagram">
+        <strong>DML (Data Manipulation Language):</strong> INSERT, UPDATE, DELETE, CREATE, DROP<br/>
+        → Use executeUpdate()<br/>
+        → Returns: integer (number of rows affected)<br/>
+        <br/>
+        <strong>DQL (Data Query Language):</strong> SELECT<br/>
+        → Use executeQuery()<br/>
+        → Returns: ResultSet (the rows returned)
+      </div>
+
+      <div class="extra-point">
+        <strong>✓ Extra Point:</strong> If you use executeQuery() with an UPDATE statement, you'll get an SQLException. Similarly, if you use executeUpdate() with a SELECT statement, it won't return the rows. Always use the correct method for your SQL type.
+      </div>
+    </section>
+
+    <!-- PAGE 10: Step-5, Step-6, and Driver Interface -->
+    <section id="page10">
+      <h2>🔟 Step-5 and Step-6: Processing Results and Closing</h2>
+      
+      <h3>Step-5: Process the Result</h3>
+      
+      <h4>For DML operations:</h4>
+      <div class="code-block">
+// DML<br/>
+if (noOfRowsAffected > 0) {<br/>
+&nbsp;&nbsp;System.out.println(noOfRowsAffected + " rows affected");<br/>
+} else {<br/>
+&nbsp;&nbsp;System.out.println("Execution failed");<br/>
+}
+      </div>
+
+      <p class="explanation">
+        If update affects rows, print how many.<br/>
+        If 0 rows changed, print failure.<br/>
+        This is normal error handling for update statements. Always check the affected row count to ensure your operation worked as expected.
+      </p>
+
+      <h4>For DQL operations:</h4>
+      <div class="code-block">
+// DQL<br/>
+boolean result = st.execute("Any query");
+      </div>
+
+      <p class="explanation">The execute() method can handle both DML and DQL. It returns a boolean value:</p>
+
+      <div class="diagram">
+        <strong>Statement.execute(sql):</strong><br/>
+        <br/>
+        If the SQL is a SELECT (returns rows):<br/>
+        → Returns: true<br/>
+        → You can call getResultSet() to get the ResultSet<br/>
+        <br/>
+        If the SQL is INSERT/UPDATE/DELETE/CREATE (updates data):<br/>
+        → Returns: false<br/>
+        → You can call getUpdateCount() to get affected rows<br/>
+        <br/>
+        This explains Statement.execute(sql): It returns true when the SQL returns a result set (SELECT). It returns false when the SQL returns an update count (UPDATE/INSERT/DELETE).
+      </div>
+
+      <h3>Step-6: Close the Connection</h3>
+      <div class="code-block">
+conn.close();
+      </div>
+
+      <p class="explanation">Always close the database connection to free resources. This is critical! Unclosed connections consume database resources and can cause connection pool exhaustion. Always close in a finally block or use try-with-resources.</p>
+
+      <h3>The Driver Interface</h3>
+      
+      <p class="explanation">The notes describe the Driver interface:</p>
+
+      <h4>Definition:</h4>
+      <p><span class="highlight">Driver is an interface present in java.sql package</span></p>
+      <p class="explanation">Driver is a JDBC interface in java.sql. This is a marker interface that database vendors implement.</p>
+
+      <h4>Implementation:</h4>
+      <p><span class="highlight">The driver needs to provide the implementation to the interface by creating an object of the sub-class provided by the respective database vendor.</span></p>
+      <p class="explanation">Each database vendor supplies a concrete class that implements Driver. For example, MySQL provides com.mysql.cj.jdbc.Driver, Oracle provides oracle.jdbc.driver.OracleDriver.</p>
+
+      <h4>For MySQL:</h4>
+      <p><span class="highlight">If we are using MySQL database, the sub-class implementation is given by creating the object of a sub-class with the same name present in com.mysql.cj.jdbc package.</span></p>
+      <p class="explanation">For MySQL, the concrete driver class is com.mysql.cj.jdbc.Driver. You instantiate this class to load the driver. This class knows how to communicate with MySQL databases.</p>
+
+      <div class="extra-point">
+        <strong>✓ Extra Point:</strong> Different databases have different driver packages. Always check the database vendor's documentation to find the correct Driver class name for your database.
+      </div>
+    </section>
+
+    <!-- PAGE 11: DriverManager and Connection -->
+    <section id="page11">
+      <h2>1️⃣1️⃣ DriverManager and Connection Details</h2>
+      
+      <h3>After Loading the Driver:</h3>
+      
+      <p><span class="highlight">After loading the Driver, the next step is to register the Driver using the registerDriver() method present in the DriverManager class to make it available for building the connection.</span></p>
+      <p class="explanation">This line repeats the JDBC startup process: load driver class, then register it with DriverManager. Registration tells DriverManager "I can handle this type of database connection" so it can use the driver when getConnection() is called.</p>
+
+      <h3>DriverManager Class</h3>
+      
+      <p><span class="highlight">DriverManager:</span></p>
+      
+      <p><span class="highlight">It is a class present in java.sql package.</span></p>
+      <p class="explanation">DriverManager is part of the core JDBC API. It's the central coordinator for all database driver interactions.</p>
+
+      <p><span class="highlight">It acts as a helper class for building the JDBC connection.</span></p>
+      <p class="explanation">DriverManager manages the registered drivers and creates connections for you. It's a factory class for Connection objects.</p>
+
+      <p><span class="highlight">It is provided with some public static methods using which we can provide implementations to other components required to build the connection in JDBC.</span></p>
+      <p class="explanation">DriverManager has static helper methods, such as getConnection(). Being static methods means you don't need to instantiate DriverManager; you call them directly on the class name.</p>
+
+      <h3>Connection Interface</h3>
+      
+      <p><span class="highlight">Connection:</span></p>
+      
+      <p><span class="highlight">It is an interface present in java.sql package.</span></p>
+      <p class="explanation">Connection is one of the core JDBC interfaces. Every database connection you open implements this interface.</p>
+
+      <p><span class="highlight">It is the class which is responsible to build a connection with the database using the details provided.</span></p>
+      <p class="explanation">Actually, Connection is an interface, but the point is that it represents the established connection to your database. The actual implementation is provided by the database vendor's driver.</p>
+
+      <p><span class="highlight">We can give implementation to the Connection interface by invoking the getConnection() method from the DriverManager class.</span></p>
+      <p class="explanation">DriverManager.getConnection(...) returns a Connection object. This is how you obtain a concrete implementation of the Connection interface.</p>
+
+      <p><span class="highlight">The user needs to pass the database URL, username & password for the respective database in order to build a connection with it.</span></p>
+      <p class="explanation">These three parameters (URL, username, password) are required to authenticate and connect to the database. Without them, the database server won't allow the connection.</p>
+
+      <h3>DriverManager.getConnection() Overloads</h3>
+      
+      <p class="explanation">The note then lists getConnection overloads - different ways to call the method:</p>
+
+      <div class="code-block">
+1. DriverManager.getConnection(String dbURL, String username, String password);<br/>
+2. DriverManager.getConnection(String dbURL, Properties p);<br/>
+3. DriverManager.getConnection(String dbURL);
+      </div>
+
+      <dl>
+        <dt>Overload 1: URL, username, password</dt>
+        <dd>You can connect using separate username and password parameters. This is the most common approach.</dd>
+        
+        <dt>Overload 2: URL, Properties object</dt>
+        <dd>You can pass a Properties object containing connection properties. The Properties should contain "user" and "password" keys, and can include other driver-specific properties.</dd>
+        
+        <dt>Overload 3: URL only</dt>
+        <dd>You can use only the URL if credentials are embedded in the URL or not needed. This is rarely used in practice.</dd>
+      </dl>
+
+      <p class="explanation">This means you can connect using separate username/password, or pass a Properties object containing connection properties, or use only the URL if credentials are embedded or not needed.</p>
+
+      <div class="extra-point">
+        <strong>✓ Extra Point:</strong> The Properties approach (Overload 2) is preferred in many production applications because it allows you to centralize configuration and keep secrets out of code.
+      </div>
+    </section>
+
+    <!-- PAGE 12: API and Architecture -->
+    <section id="page12">
+      <h2>1️⃣2️⃣ API and JDBC Architecture</h2>
+      
+      <h3>What is API?</h3>
+      
+      <p><span class="highlight">* API</span></p>
+      <p class="explanation">The next page begins a general API explanation. APIs are fundamental to modern programming.</p>
+
+      <p><span class="highlight">API stands for 'Application Programming Interface'.</span></p>
+      <p class="explanation">API is a contract of methods/classes that programs can use. It defines what operations are available and how to use them.</p>
+
+      <p><span class="highlight">It is a mediator between two applications.</span></p>
+      <p class="explanation">An API lets one application talk to another in a controlled way. It's the interface through which different software components communicate.</p>
+
+      <p><span class="highlight">Programmatically, API is a collection of interfaces and classes using which it connects two applications.</span></p>
+      <p class="explanation">In Java, APIs are packages of interfaces and classes. JDBC is an API that connects Java applications to databases. The Spring Framework is an API for application infrastructure management.</p>
+
+      <h3>JDBC as an API</h3>
+      <p class="explanation">JDBC is a perfect example of an API - it defines how Java applications should communicate with databases, without dictating HOW the communication happens (that's the driver's job).</p>
+
+      <h3>MySQL JDBC Driver</h3>
+      
+      <p class="explanation">Maven Repository diagram:</p>
+      <p>The note shows <span class="highlight">MySql Connection/J</span> (the MySQL JDBC driver) and package <span class="highlight">com.mysql.cj.jdbc</span>.</p>
+
+      <div class="diagram">
+        <strong>MySQL JDBC Driver JAR Contents:</strong><br/>
+        com.mysql.cj.jdbc<br/>
+        ├─ Driver (C) — concrete driver implementation<br/>
+        ├─ ConnectionImpl (C) — concrete connection class<br/>
+        ├─ StatementImpl (C) — concrete statement class<br/>
+        ├─ PreparedStatementImpl (C) — concrete prepared statement<br/>
+        └─ ResultSetImpl (C) — concrete result set class
+      </div>
+
+      <p class="explanation">The diagram points to JDBC classes. It indicates that the MySQL JDBC driver JAR contains concrete implementation classes for all the JDBC interfaces. This means the driver JAR contains implementation classes for the JDBC interfaces. The "C" marking indicates these are concrete classes, not interfaces.</p>
+
+      <h3>JDBC Architecture</h3>
+      
+      <p class="explanation">JDBC Architecture diagram:</p>
+      <p>The diagram uses language analogy: different languages connected by translators.</p>
+
+      <div class="diagram">
+        <strong>JDBC Architecture:</strong><br/>
+        <br/>
+        Java Application<br/>
+        ↓<br/>
+        JDBC API (Interface specifications)<br/>
+        ↓<br/>
+        Database Drivers (MySQL, Oracle, PostgreSQL, etc.)<br/>
+        ↓<br/>
+        Database Vendors (MySQL Server, Oracle DB, PostgreSQL, etc.)
+      </div>
+
+      <p class="explanation">
+        It shows Java Application on the left, Database Vendors on the right.<br/>
+        In between are JDBC and Connector/Drivers.<br/>
+        This visual means JDBC is the bridge between Java applications and specific databases. Each driver translates JDBC calls into database-specific commands.
+      </p>
+
+      <div class="extra-point">
+        <strong>✓ Extra Point:</strong> The beauty of this architecture is that your Java code doesn't need to change to work with different databases. Just swap the driver and update the connection URL, and your JDBC code works with Oracle, PostgreSQL, SQL Server, etc.
+      </div>
+    </section>
+
+    <!-- PAGE 13: PreparedStatement -->
+    <section id="page13">
+      <h2>1️⃣3️⃣ PreparedStatement - Safer and Faster SQL</h2>
+      
+      <h3>* Prepared Statement</h3>
+      <p class="explanation">The heading introduces PreparedStatement. This is a crucial interface for writing secure and efficient JDBC code.</p>
+
+      <h3>Definition</h3>
+      <p><span class="highlight">It is an interface present in java.sql package.</span></p>
+      <p class="explanation">PreparedStatement is another JDBC interface in java.sql. Like Statement, it's implemented by database drivers.</p>
+
+      <h3>Purpose</h3>
+      <p><span class="highlight">It is used to execute dynamic SQL queries in the database.</span></p>
+      <p class="explanation">It is used for SQL with parameter placeholders. Instead of concatenating values into SQL strings, you use placeholders and set values separately.</p>
+
+      <h3>Inheritance</h3>
+      <p><span class="highlight">It extends the Statement interface & provides additional methods for setting the values outside the query.</span></p>
+      <p class="explanation">PreparedStatement inherits from Statement and adds methods like setInt(), setString(), setDate(), etc. These methods let you set parameter values safely.</p>
+
+      <h3>Performance Advantage</h3>
+      <p><span class="highlight">PreparedStatement is faster than Statement in comparison to performance.</span></p>
+      <p class="explanation">Because the SQL is precompiled and can be reused. The database compiles the SQL statement once when you create the PreparedStatement, then you just send different parameters on each execution.</p>
+
+      <h3>Creation</h3>
+      <p><span class="highlight">We can provide implementation to PreparedStatement interface by invoking prepareStatement() method using the connection object.</span></p>
+      <p class="explanation">You create it with Connection.prepareStatement(sql). Pass your SQL string with ? placeholders to this method.</p>
+
+      <h3>Execution</h3>
+      <p><span class="highlight">The query is supposed to be passed in the prepareStatement method parameter and the execute() methods will be called without any parameters.</span></p>
+      <p class="explanation">You prepare the SQL first, then execute later. This two-step process is different from Statement where you pass SQL to executeUpdate() or executeQuery().</p>
+
+      <h3>Usage Example</h3>
+
+      <div class="code-block">
+// Step-3 : Create statement<br/>
+PreparedStatement pbst = conn.prepareStatement(<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;"UPDATE employee SET salary = ? WHERE email = ?"<br/>
+);
+      </div>
+      <p class="explanation">This creates a prepared statement with placeholders ?. The ? characters are placeholders where you'll insert actual values later.</p>
+
+      <div class="code-block">
+pbst.setInt(1, 120000);
+      </div>
+      <p class="explanation">Sets the first placeholder to integer 120000. The parameter index starts at 1, not 0. This sets the salary to 120000.</p>
+
+      <div class="code-block">
+pbst.setString(2, "jhon@gmail.com");
+      </div>
+      <p class="explanation">Sets the second placeholder to the email string. This sets the WHERE clause to match the email "jhon@gmail.com". This avoids SQL injection and makes code cleaner.</p>
+
+      <div class="code-block">
+// Step-4 : Execute the query<br/>
+int noOfRowsAffected = pbst.executeUpdate();
+      </div>
+      <p class="explanation">Executes the prepared update and returns rows affected. Now that the parameters are set, you execute the statement. The database uses the precompiled SQL with the new parameter values.</p>
+
+      <h3>Why PreparedStatement is Better</h3>
+      <div class="diagram">
+        <strong>Bad way (using Statement with concatenation):</strong><br/>
+        String sql = "UPDATE employee SET salary = " + salary + " WHERE email = '" + email + "'";<br/>
+        → Vulnerable to SQL injection<br/>
+        → Must recompile SQL each time<br/>
+        <br/>
+        <strong>Good way (using PreparedStatement):</strong><br/>
+        String sql = "UPDATE employee SET salary = ? WHERE email = ?";<br/>
+        pstmt.setInt(1, salary);<br/>
+        pstmt.setString(2, email);<br/>
+        → Protected from SQL injection<br/>
+        → SQL precompiled once, reused many times<br/>
+        → More efficient and cleaner code
+      </div>
+
+      <div class="extra-point">
+        <strong>✓ Extra Point:</strong> SQL Injection is a serious security vulnerability where attackers insert malicious SQL into your queries. PreparedStatement prevents this by keeping SQL structure separate from data values.
+      </div>
+    </section>
+
+    <!-- PAGE 14: Properties File -->
+    <section id="page14">
+      <h2>1️⃣4️⃣ Properties File in JDBC</h2>
+      
+      <h3>Properties file in JDBC:</h3>
+      <p class="explanation">Heading for database properties file usage. This is a best practice for managing configuration.</p>
+
+      <h3>Definition</h3>
+      <p><span class="highlight">A properties file in JDBC is a text file used to store configuration details required to connect with a database.</span></p>
+      <p class="explanation">This file stores DB URL, username, password, and other settings. Instead of hardcoding these values in your Java code, you store them in a separate file.</p>
+
+      <h3>Format</h3>
+      <p><span class="highlight">This file typically includes key-value pairs specifying the necessary connection details such as database URL, username and password.</span></p>
+      <p class="explanation">Example keys might be db.url, db.user, db.password. The properties file format is simple key=value pairs, one per line.</p>
+
+      <h3>Example properties file:</h3>
+      <div class="code-block">
+db.url=jdbc:mysql://localhost:3306/myDatabase<br/>
+db.user=root<br/>
+db.password=myPassword<br/>
+db.driver=com.mysql.cj.jdbc.Driver
+      </div>
+
+      <p class="explanation">This shows typical content of a properties file for JDBC configuration. Each line is a configuration parameter that your application needs.</p>
+
+      <div class="extra-point">
+        <strong>✓ Extra Point:</strong> Properties files should be placed in your project's classpath (typically in the src folder) so they can be loaded at runtime. You can also place them outside the JAR and load from a file path.
+      </div>
+    </section>
+
+    <!-- PAGE 15: Advantages -->
+    <section id="page15">
+      <h2>1️⃣5️⃣ Advantages of Using Properties Files</h2>
+      
+      <h3>Advantages:</h3>
+      <p class="explanation">Lists benefits of using a properties file. There are several compelling reasons to use this approach.</p>
+
+      <h3>1. Separation of Configuration and Code</h3>
+      
+      <p><span class="highlight">Storing database configuration parameters in a properties file helps keep the code clean and maintainable by separating configuration details from the application logic.</span></p>
+      <p class="explanation">This makes code easier to change without editing source files. Your Java code doesn't need to change if database credentials change - just update the properties file.</p>
+
+      <div class="note">
+        <strong>Benefit:</strong> Code becomes more readable and maintainable. Configuration is clearly separated from business logic.
+      </div>
+
+      <h3>2. Easier Maintenance</h3>
+      
+      <p><span class="highlight">Changes to the database connection details can be made directly in the properties file without altering the Java code.</span></p>
+      <p class="explanation">If DB host, username, or password change, only the properties file needs update. You don't need to recompile your Java code.</p>
+
+      <div class="note">
+        <strong>Benefit:</strong> Updates are faster and less error-prone. No recompilation needed for configuration changes.
+      </div>
+
+      <h3>3. Security</h3>
+      
+      <p><span class="highlight">Sensitive information such as database passwords can be managed more securely, and access can be restricted to the properties file.</span></p>
+      <p class="explanation">While not fully secure by itself, it is better than hardcoding credentials in source code. You can restrict file permissions and exclude the properties file from version control.</p>
+
+      <div class="warning">
+        <strong>⚠️ Security Note:</strong> Even with properties files, be careful:
+        <ul>
+          <li>Don't commit db.properties to version control</li>
+          <li>Use .gitignore to exclude it</li>
+          <li>Use environment variables or encrypted vaults for production</li>
+          <li>Never put passwords in code or version control</li>
+        </ul>
+      </div>
+
+      <div class="extra-point">
+        <strong>✓ Extra Point:</strong> For production systems, use secrets management tools like AWS Secrets Manager, Azure Key Vault, or HashiCorp Vault instead of properties files for sensitive data.
+      </div>
+    </section>
+
+    <!-- PAGE 16: Read Properties -->
+    <section id="page16">
+      <h2>1️⃣6️⃣ Steps to Read Data from Properties File</h2>
+      
+      <h3>Steps to read data from the properties file:</h3>
+      <p class="explanation">This explains reading configuration from a file. Follow these steps to load a properties file in your Java code.</p>
+
+      <div class="step">
+        <strong>Step 1: Create a file with ".properties" extension directly inside the project.</strong>
+        <p class="explanation">Example: db.properties. Create a plain text file with the .properties extension in your project's src folder or resources folder.</p>
+        <p class="note">Filename: db.properties</p>
+      </div>
+
+      <div class="step">
+        <strong>Step 2: In the Java application create an object of FileReader class and pass the configuration file name inside the constructor in order to load it inside the java code.</strong>
+        <p class="explanation">Use FileReader reader = new FileReader("db.properties");. FileReader opens the file so you can read its contents.</p>
+        <div class="code-block">
+FileReader reader = new FileReader("db.properties");
+        </div>
+      </div>
+
+      <div class="step">
+        <strong>Step 3: Then create an instance of Properties class which is needed to load the content present inside a properties file.</strong>
+        <p class="explanation">Properties props = new Properties(); This creates an empty Properties object that will hold the configuration.</p>
+        <div class="code-block">
+Properties props = new Properties();
+        </div>
+      </div>
+
+      <div class="step">
+        <strong>Step 4: Next invoke the load() method using the instance of Properties class and pass the FileReader object reference as the parameter in order to load it to the Properties object.</strong>
+        <p class="explanation">props.load(reader); This method reads the properties file and populates the Properties object with key-value pairs.</p>
+        <div class="code-block">
+props.load(reader);
+        </div>
+      </div>
+
+      <div class="step">
+        <strong>Step 5: If you have some properties defined inside the file without key, it will not be recognized by the Properties object then you have to manually load it using the getProperty() method using Properties object and pass the key as parameter.</strong>
+        <p class="explanation">Every property must be key=value. Use props.getProperty("db.url") to read values. Properties that don't follow the key=value format will be ignored.</p>
+        <div class="code-block">
+String dbUrl = props.getProperty("db.url");<br/>
+String dbUser = props.getProperty("db.user");<br/>
+String dbPassword = props.getProperty("db.password");
+        </div>
+      </div>
+
+      <h3>Complete Example</h3>
+      <div class="code-block">
+Properties props = new Properties();<br/>
+try (FileReader reader = new FileReader("db.properties")) {<br/>
+&nbsp;&nbsp;props.load(reader);<br/>
+}<br/>
+<br/>
+String url = props.getProperty("db.url");<br/>
+String user = props.getProperty("db.user");<br/>
+String pass = props.getProperty("db.password");<br/>
+<br/>
+Connection conn = DriverManager.getConnection(url, user, pass);
+      </div>
+
+      <p class="explanation">These steps are the standard way to read JDBC connection values from a .properties file. Notice the try-with-resources syntax which automatically closes the FileReader.</p>
+
+      <div class="extra-point">
+        <strong>✓ Extra Point:</strong> Using try-with-resources (try (...)) automatically closes the FileReader, even if an exception occurs. This is the recommended approach.
+      </div>
+    </section>
+
+    <!-- PAGE 17: Final Notes -->
+    <section id="page17">
+      <h2>1️⃣7️⃣ Final JDBC Notes</h2>
+      
+      <h3>Complete Connection Example with Properties</h3>
+
+      <p><span class="highlight">After that invoke getConnection() method accepting 2 parameters and pass the dbURL and Properties object as parameter.</span></p>
+      <p class="explanation">This refers to using the overload: DriverManager.getConnection(dbURL, props);</p>
+
+      <div class="code-block">
+// After loading the properties file<br/>
+String dbURL = props.getProperty("db.url");<br/>
+Connection conn = DriverManager.getConnection(dbURL, props);
+      </div>
+
+      <p class="explanation">Here props contains user/password and any other config. This is an alternative to passing username/password directly. The Properties object should contain "user" and "password" keys.</p>
+
+      <h3>Retrieving Configuration</h3>
+      <p class="explanation">When reading a properties file, you use the property key to fetch values. For each configuration value, you call props.getProperty("key_name").</p>
+
+      <h3>Complete Example Flow</h3>
+      <div class="code-block">
+// Load properties<br/>
+Properties props = new Properties();<br/>
+try (FileReader fr = new FileReader("db.properties")) {<br/>
+&nbsp;&nbsp;props.load(fr);<br/>
+}<br/>
+<br/>
+// Get configuration<br/>
+String url = props.getProperty("db.url");<br/>
+String user = props.getProperty("db.user");<br/>
+String password = props.getProperty("db.password");<br/>
+<br/>
+// Create connection<br/>
+Connection conn = DriverManager.getConnection(url, user, password);<br/>
+<br/>
+// Use connection<br/>
+Statement st = conn.createStatement();<br/>
+ResultSet rs = st.executeQuery("SELECT * FROM employee");<br/>
+<br/>
+// Process results<br/>
+while (rs.next()) {<br/>
+&nbsp;&nbsp;System.out.println(rs.getString("name"));<br/>
+}<br/>
+<br/>
+// Clean up<br/>
+rs.close();<br/>
+st.close();<br/>
+conn.close();
+      </div>
+
+      <h3>--- END OF JDBC ---</h3>
+      <p class="explanation">This marks the end of the JDBC notes. You now have a comprehensive understanding of JDBC from basic concepts to advanced usage patterns.</p>
+
+      <div class="note">
+        <strong>Congratulations!</strong> You've completed the comprehensive JDBC guide. These concepts form the foundation of database programming in Java.
+      </div>
+    </section>
+
+    <!-- PAGE 18: Extra Points -->
+    <section id="page18">
+      <h2>1️⃣8️⃣ Extra Points for Clarity</h2>
+      
+      <h3>Important Additional Concepts</h3>
+
+      <h4>1. DriverManager.registerDriver() is Optional in Modern JDBC</h4>
+      <p class="explanation">
+        DriverManager.registerDriver(...) is optional in modern JDBC if the driver JAR has META-INF/services/java.sql.Driver.<br/>
+        Most drivers auto-register themselves, but the notes show the explicit form.<br/>
+        <br/>
+        <strong>Modern approach:</strong> Just load the driver class with Class.forName() or let it auto-register.
+      </p>
+
+      <h4>2. Statement.executeQuery() Only for SELECT</h4>
+      <p class="explanation">
+        Statement.executeQuery(...) is only for SELECT statements. If you use it for INSERT/UPDATE/DELETE it throws an exception.<br/>
+        <br/>
+        <strong>Error if misused:</strong> java.sql.SQLException: No ResultSet was produced
+      </p>
+
+      <h4>3. Statement.executeUpdate() Return Values</h4>
+      <p class="explanation">
+        Statement.executeUpdate(...) returns an integer:<br/>
+        - For INSERT, UPDATE, DELETE, it is the number of rows changed.<br/>
+        - For DDL like CREATE TABLE, it may return 0.<br/>
+        <br/>
+        <strong>Example:</strong><br/>
+        int affected = st.executeUpdate("UPDATE employee SET salary=50000");<br/>
+        // affected now contains how many rows were updated
+      </p>
+
+      <h4>4. PreparedStatement vs Statement Security</h4>
+      <p class="explanation">
+        PreparedStatement is safer than Statement because it separates SQL structure from values. It prevents SQL injection and often improves performance.<br/>
+        <br/>
+        <strong>SQL Injection Example:</strong><br/>
+        Bad: String sql = "SELECT * FROM users WHERE email='" + email + "'";<br/>
+        If email = "' OR '1'='1", the query becomes: SELECT * FROM users WHERE email='' OR '1'='1'<br/>
+        This returns ALL users!<br/>
+        <br/>
+        Good with PreparedStatement:<br/>
+        String sql = "SELECT * FROM users WHERE email=?";<br/>
+        pstmt.setString(1, email);<br/>
+        The database treats the value as literal data, not SQL code.
+      </p>
+
+      <h4>5. Properties Files for Multiple Environments</h4>
+      <p class="explanation">
+        Properties files are especially useful for deploying the same code in different environments (development, test, production) without recompiling.<br/>
+        <br/>
+        <strong>Example:</strong><br/>
+        db.properties for development → localhost<br/>
+        db.properties for production → production.server.com<br/>
+        Same Java code, different configuration files!
+      </p>
+
+      <h4>6. Connection Pooling</h4>
+      <p class="explanation">
+        For applications with many users, creating a new connection for each request is inefficient. Use connection pooling (HikariCP, Apache DBCP, etc.) to reuse connections.
+      </p>
+
+      <h4>7. Use Try-with-Resources</h4>
+      <p class="explanation">
+        Always close JDBC resources. The try-with-resources statement automatically closes them:
+      </p>
+      <div class="code-block">
+try (Connection conn = DriverManager.getConnection(url, user, pass);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Statement st = conn.createStatement();<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;ResultSet rs = st.executeQuery(sql)) {<br/>
+&nbsp;&nbsp;// Use rs<br/>
+} catch (SQLException e) {<br/>
+&nbsp;&nbsp;e.printStackTrace();<br/>
+}
+      </div>
+
+      <h4>8. Always Check ResultSet has Data</h4>
+      <p class="explanation">
+        Before accessing columns in a ResultSet, always check if there's a current row using next().
+      </p>
+      <div class="code-block">
+if (rs.next()) {<br/>
+&nbsp;&nbsp;String name = rs.getString("name");<br/>
+&nbsp;&nbsp;int age = rs.getInt("age");<br/>
+}
+      </div>
+
+      <h3>Database Connection URLs for Common Databases</h3>
+      <div class="diagram">
+        <strong>MySQL:</strong> jdbc:mysql://localhost:3306/dbname<br/>
+        <strong>Oracle:</strong> jdbc:oracle:thin:@localhost:1521:orcl<br/>
+        <strong>PostgreSQL:</strong> jdbc:postgresql://localhost:5432/dbname<br/>
+        <strong>SQL Server:</strong> jdbc:sqlserver://localhost:1433;databaseName=dbname<br/>
+        <strong>H2 (Embedded):</strong> jdbc:h2:mem:testdb
+      </div>
+
+      <div class="extra-point">
+        <strong>✓ Final Tip:</strong> Bookmark the JDBC documentation and your database vendor's JDBC driver documentation for quick reference when needed.
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

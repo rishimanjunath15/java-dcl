@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XML & Apache Maven Study Guide</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f2f6ff;
+      color: #102a43;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; display: flex; min-height: 100vh; }
+    nav {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 300px;
+      height: 100vh;
+      padding: 28px 20px;
+      background: linear-gradient(180deg, #0f172a 0%, #0e4b8b 100%);
+      color: #eef2ff;
+      overflow-y: auto;
+    }
+    nav h1 { margin: 0 0 12px; font-size: 1.5rem; }
+    nav p { margin: 0 0 24px; opacity: 0.9; line-height: 1.6; }
+    nav a {
+      display: block;
+      color: #e2e8f0;
+      text-decoration: none;
+      margin: 8px 0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    nav a:hover { background: rgba(238, 242, 255, 0.12); transform: translateX(4px); }
+    main { margin-left: 300px; padding: 34px; width: 100%; }
+    section { margin-bottom: 28px; background: #fff; border-radius: 18px; box-shadow: 0 24px 80px rgba(15, 23, 42, 0.08); padding: 28px; }
+    section h2 { margin-top: 0; color: #0f172a; }
+    h3 { color: #1d4ed8; }
+    p, li { line-height: 1.75; margin: 0 0 14px; }
+    ul, ol { margin: 0 0 16px 24px; }
+    .panel { background: #f8fbff; border-left: 4px solid #38bdf8; padding: 16px 18px; border-radius: 10px; margin: 18px 0; }
+    .tip { background: #f0fdf4; border-left: 4px solid #22c55e; }
+    .warning { background: #fffbeb; border-left: 4px solid #f59e0b; }
+    .code { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 12px; overflow-x: auto; font-family: 'Courier New', monospace; }
+    .highlight { font-weight: 700; color: #1d4ed8; }
+    .small { color: #475569; font-size: 0.95rem; }
+    @media (max-width: 960px) {
+      body { flex-direction: column; }
+      nav { position: relative; width: 100%; height: auto; }
+      main { margin-left: 0; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>XML & Maven Study Guide</h1>
+    <p>Use this page to review the exact notes with examples, definitions, and mappings.</p>
+    <a href="#xml">XML Overview</a>
+    <a href="#xml-types">Types of XML</a>
+    <a href="#xsd">XML with XSD</a>
+    <a href="#maven">Apache Maven</a>
+    <a href="#pom">pom.xml</a>
+    <a href="#maven-steps">Create Maven Project</a>
+    <a href="#server">Server Basics</a>
+    <a href="#web-servers">Web Servers</a>
+    <a href="#app-servers">Application Servers</a>
+    <a href="#db-servers">Database Servers</a>
+    <a href="#web-resources">Web Resources</a>
+    <a href="#extras">Extra Understanding Points</a>
+  </nav>
+  <main>
+    <section id="xml">
+      <h2>XML Overview</h2>
+      <p><strong>XML</strong> stands for extensible markup language.</p>
+      <p>It is a text based file format that is used to store and transfer the data in a structured way.</p>
+      <p>XML is a markup language similar to HTML, but it is designed to define and describe the data rather than to display it.</p>
+      <p>It uses tags format to define the data.</p>
+      <div class="panel small">
+        <strong>Usage</strong>
+        <ul>
+          <li>Store the data</li>
+          <li>Transfer the data</li>
+          <li>Configure</li>
+        </ul>
+      </div>
+    </section>
+    <section id="xml-types">
+      <h2>Types of XML</h2>
+      <p>There are two major types of XML that are usually called:</p>
+      <ul>
+        <li><strong>Self defined XML</strong></li>
+        <li><strong>XML with XSD</strong> (XML Schema Definition)</li>
+      </ul>
+      <h3>Self defined XML</h3>
+      <p>Self defined XML does not follow any rule, they are informal and used to store data in any format.</p>
+      <p>In self defined XML should be read using file handling process.</p>
+      <p>It is mostly used to transfer the data when there is small application.</p>
+      <h3>XML with XSD</h3>
+      <p>XSD stands for XML schema definition.</p>
+      <p>It is a formal specification that defines the structural tags and rules for XML documents.</p>
+      <p>An XML with XSD must follow the file standard.</p>
+      <div class="tip panel">
+        <strong>Tip:</strong> Use self defined XML for simple internal data exchange. Use XML with XSD when data must be validated by multiple systems.
+      </div>
+    </section>
+    <section id="xsd">
+      <h2>XML with XSD — Why it matters</h2>
+      <p>XML Schema Definition (XSD) specifies the shape of XML documents, including element names, nesting, and data types.</p>
+      <p>This makes XML document validation possible and helps prevent badly formed or invalid XML from being accepted.</p>
+      <div class="code">
+&lt;xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"&gt;<br>
+  &lt;xs:element name="person"&gt;<br>
+    &lt;xs:complexType&gt;<br>
+      &lt;xs:sequence&gt;<br>
+        &lt;xs:element name="name" type="xs:string"/&gt;<br>
+        &lt;xs:element name="age" type="xs:int"/&gt;<br>
+      &lt;/xs:sequence&gt;<br>
+    &lt;/xs:complexType&gt;<br>
+  &lt;/xs:element&gt;<br>
+&lt;/xs:schema&gt;
+      </div>
+      <div class="extra panel">
+        <strong>Extra point:</strong> XSD makes XML self-describing, so other tools can validate, autocomplete, and map XML data safely.
+      </div>
+    </section>
+    <section id="maven">
+      <h2>Apache Maven</h2>
+      <p>Apache Maven is a widely used open source build automation and project management tool in software development.</p>
+      <p>Maven uses a declarative approach through an XML based configuration file (<code>pom.xml</code>) to define project settings and dependencies.</p>
+      <p>Developers use Maven to define the build process, maintain project structure and manage dependencies, making it easier to collaborate on software projects.</p>
+      <div class="panel small">
+        <strong>Key Maven Concepts:</strong>
+        <ul>
+          <li>Declarative configuration in <code>pom.xml</code></li>
+          <li>Centralized dependency management</li>
+          <li>Standard project structure</li>
+        </ul>
+      </div>
+    </section>
+    <section id="pom">
+      <h2>pom.xml</h2>
+      <p><strong>pom</strong> stands for Project Object Model.</p>
+      <p>It is a configuration file that helps in declaring the dependencies, plugins and other configuration details.</p>
+      <p>The <code>pom.xml</code> automatically downloads the required dependencies from Maven repositories.</p>
+      <div class="code">
+&lt;project xmlns="http://maven.apache.org/POM/4.0.0"&gt;<br>
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;<br>
+  &lt;groupId&gt;com.example&lt;/groupId&gt;<br>
+  &lt;artifactId&gt;my-app&lt;/artifactId&gt;<br>
+  &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;<br>
+  &lt;dependencies&gt;<br>
+    &lt;dependency&gt;<br>
+      &lt;groupId&gt;junit&lt;/groupId&gt;<br>
+      &lt;artifactId&gt;junit&lt;/artifactId&gt;<br>
+      &lt;version&gt;4.12&lt;/version&gt;<br>
+      &lt;scope&gt;test&lt;/scope&gt;<br>
+    &lt;/dependency&gt;<br>
+  &lt;/dependencies&gt;<br>
+&lt;/project&gt;
+      </div>
+      <div class="tip panel">
+        <strong>Tip:</strong> <code>pom.xml</code> is the single source of truth for Maven projects. Keep dependencies declared there, not manually copied into the build path.
+      </div>
+    </section>
+    <section id="maven-steps">
+      <h2>Create a Maven Project</h2>
+      <ol>
+        <li>Click on File → New → Maven Project.</li>
+        <li>In the first dialog box click on Next.</li>
+        <li>In the second dialog box select the catalog as internal and choose the archetype <code>maven-archetype-quickstart</code>.</li>
+        <li>In the third dialog box set the <code>GroupId</code>, <code>ArtifactId</code>, and base package name if needed.</li>
+        <li>Click Finish.</li>
+        <li>After Maven has created the project, refresh it in the workspace if needed.</li>
+      </ol>
+      <div class="extra panel">
+        <strong>Extra point:</strong> A Maven archetype is a template that generates starter files and folder structure so you don’t need to create them manually.
+      </div>
+    </section>
+    <section id="server">
+      <h2>Server Basics</h2>
+      <p>A server is a large computer system or a small software program that provides services or resources to other computers known as clients.</p>
+      <p>It is the one which serves the client's request.</p>
+      <p>For a server to serve a client's request, the requested resource must be available.</p>
+      <p>The resources and services that are present inside a server can only be accessed through URLs.</p>
+      <div class="tip panel">
+        <strong>Did you know?</strong> A single physical computer can run multiple types of servers at the same time, such as a web server and a database server.
+      </div>
+    </section>
+    <section id="web-servers">
+      <h2>Web Servers</h2>
+      <p>A web server handles HTTP requests from a client (like a web browser) and serves static web resources such as HTML, CSS, JavaScript, etc.</p>
+      <p>It forwards requests for dynamic content (like servlets or PHP scripts) to an application server.</p>
+      <p><strong>Examples:</strong> Apache HTTP Server, GoDaddy, Nginx, BlueHost web servers.</p>
+      <div class="panel">
+        <strong>What web servers do:</strong>
+        <ul>
+          <li>Serve static files</li>
+          <li>Handle HTTP requests</li>
+          <li>Forward dynamic requests to application servers</li>
+        </ul>
+      </div>
+    </section>
+    <section id="app-servers">
+      <h2>Application Servers</h2>
+      <p>An application server is responsible for executing application code and business logic.</p>
+      <p>It handles dynamic content generation and interacts with databases and other services.</p>
+      <p>It supports both traditional (servlets) and modern configurations.</p>
+      <p><strong>Examples:</strong> Apache Tomcat, WildFly, IBM WebSphere.</p>
+      <div class="tip panel">
+        <strong>Note:</strong> In Java, Tomcat is often called a servlet container, which is a type of application server.
+      </div>
+    </section>
+    <section id="db-servers">
+      <h2>Database Servers</h2>
+      <p>A database server manages and provides access to one or more databases.</p>
+      <p>It hosts structured collections of data in the form of tables (if SQL) or files/collections (if NoSQL).</p>
+      <p>It stores, retrieves and manipulates data based on requests from application servers or other clients.</p>
+      <p><strong>Examples:</strong> MySQL, PostgreSQL, Oracle Database, MS SQL Server.</p>
+    </section>
+    <section id="web-resources">
+      <h2>Web Resources</h2>
+      <p>A web resource is any file such as HTML, CSS or JavaScript stored on a server. These resources can only be accessed over a network through URLs.</p>
+      <p>For example:</p>
+      <div class="code">
+https://google.com — This URL fetches and displays the Google website from Google server to your browser.<br>
+https://flipkart.com — This URL fetches and displays the Flipkart website from the server to your browser.
+      </div>
+      <p>Each application has a unique URL pattern, and that is how they are uniquely identified. In simple words, each application in a server is uniquely identified by unique URL patterns.</p>
+      <h3>Static Web Resources</h3>
+      <p>These are resources that return static content to the client that do not change under any circumstances.</p>
+      <p><strong>Examples:</strong> HTML, CSS & JavaScript.</p>
+      <h3>Dynamic Web Resources</h3>
+      <p>These are resources that return dynamic web content to the client that changes based on when the request is made.</p>
+      <p><strong>Examples:</strong> Servlet and JSP.</p>
+    </section>
+    <section id="extras">
+      <h2>Extra Points for Better Understanding</h2>
+      <div class="panel tip">
+        <strong>Extra point:</strong> A web server and an application server are different. The web server handles static content and HTTP requests, while the application server executes server-side business logic.
+      </div>
+      <div class="panel tip">
+        <strong>Extra point:</strong> A Maven archetype saves time because it creates a starter project structure automatically.
+      </div>
+      <div class="panel tip">
+        <strong>Extra point:</strong> Use XSD for XML when multiple teams or systems consume the data, because it enforces a shared contract.
+      </div>
+      <div class="panel tip">
+        <strong>Extra point:</strong> When reading a properties file for Maven or JDBC, keep sensitive values like passwords out of code and use environment-specific config instead.
+      </div>
+    </section>
+  </main>
+</body>
+</html>

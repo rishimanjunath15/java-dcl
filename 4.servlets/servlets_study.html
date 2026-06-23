@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Servlet & JSP Study Notes</title>
+  <style>
+    :root { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #0f172a; background: #f8fafc; }
+    body { margin: 0; display: flex; min-height: 100vh; }
+    nav { width: 280px; position: fixed; top: 0; left: 0; bottom: 0; padding: 24px; background: #0f172a; color: #f8fafc; overflow-y: auto; }
+    nav h1 { margin-top: 0; font-size: 1.5rem; }
+    nav a { display: block; color: #e2e8f0; text-decoration: none; margin: 10px 0; padding: 8px 10px; border-radius: 8px; transition: background 0.2s ease; }
+    nav a:hover { background: rgba(226, 232, 240, 0.12); }
+    main { margin-left: 280px; padding: 32px; flex: 1; }
+    section { margin-bottom: 32px; padding: 28px; border-radius: 20px; background: #ffffff; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08); }
+    section h2, section h3 { color: #0f172a; }
+    p, li { line-height: 1.7; margin: 0 0 14px; }
+    ul, ol { margin: 0 0 16px 24px; }
+    .code { background: #0f172a; color: #f8fafc; padding: 18px; border-radius: 14px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 0.95rem; }
+    .image-block { margin: 22px 0; text-align: center; }
+    .image-block img { max-width: 100%; border-radius: 16px; box-shadow: 0 18px 34px rgba(15, 23, 42, 0.12); }
+    .caption { color: #475569; margin-top: 10px; font-size: 0.95rem; }
+    .panel { border-left: 4px solid #2563eb; background: #eff6ff; padding: 18px 20px; border-radius: 14px; margin: 18px 0; }
+    .highlight { background: #fffbeb; border-left: 4px solid #f59e0b; }
+    @media (max-width: 980px) { body { flex-direction: column; } nav { position: relative; width: 100%; height: auto; } main { margin-left: 0; padding: 20px; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>Servlet & JSP Notes</h1>
+    <p>Exact handwritten note content with images and extra points for better understanding.</p>
+    <a href="#servlet-overview">Servlet Overview</a>
+    <a href="#servlet-interface">Servlet Interface</a>
+    <a href="#generic-servlet">GenericServlet</a>
+    <a href="#request-flow">Flow of Request</a>
+    <a href="#static-request">Static Request</a>
+    <a href="#dynamic-request">Dynamic Request</a>
+    <a href="#servlet-request-response">ServletRequest & ServletResponse</a>
+    <a href="#jsp-overview">JSP Overview</a>
+    <a href="#request-dispatcher">RequestDispatcher</a>
+    <a href="#http-servlet">HttpServlet</a>
+    <a href="#servlet-lifecycle">Servlet Lifecycle</a>
+    <a href="#send-redirect">sendRedirect()</a>
+  </nav>
+
+  <main>
+    <section id="servlet-overview">
+      <h2>Servlet Overview</h2>
+      <div class="image-block">
+        <img src="assets/image1.png" alt="Servlet overview and servlet interface notes" />
+        <div class="caption">Image 1: Servlet overview, servlet interface, and generic servlet notes.</div>
+      </div>
+      <p><strong>Servlet in Java:</strong></p>
+      <ul>
+        <li>Servlet stands for server components.</li>
+        <li>Servlet is an API which acts as an intermediary or a translator to interact between the Java application and the client (web browser).</li>
+        <li>We can create servlets in Java by these ways:</li>
+      </ul>
+      <ol>
+        <li>By implementing the <code>Servlet</code> interface.</li>
+        <li>Extending the <code>GenericServlet</code> class.</li>
+        <li>Extending the <code>HttpServlet</code> class.</li>
+      </ol>
+      <div class="panel">
+        <strong>Extra point:</strong> Servlets are the core server-side building blocks for Java web applications. They allow the server to handle client requests, apply business logic, and send responses.</div>
+    </section>
+
+    <section id="servlet-interface">
+      <h2>Servlet Interface</h2>
+      <p>The <code>Servlet</code> interface is present in the <code>javax.servlet</code> package and is used to develop server-side programming applications.</p>
+      <p>It has five unimplemented methods that define the life-cycle of a servlet.</p>
+      <div class="highlight panel">
+        <strong>Tip:</strong> Every servlet directly or indirectly implements the <code>Servlet</code> interface, so the container can create, initialize, service, and destroy it properly.</div>
+    </section>
+
+    <section id="generic-servlet">
+      <h2>GenericServlet</h2>
+      <p><code>GenericServlet</code> is an abstract class in the <code>javax.servlet</code> package.</p>
+      <p>It implements the <code>Servlet</code> interface and provides implementations for all servlet methods except <code>service()</code>, where the developer writes the application business logic.</p>
+      <p><strong>GenericServlet</strong> is protocol-independent, so it can be used for dynamic web applications using any kind of protocol.</p>
+      <p>It is not HTTP-specific.</p>
+    </section>
+
+    <section id="request-flow">
+      <h2>Flow of Request</h2>
+      <div class="image-block">
+        <img src="assets/image2.png" alt="Flow of request diagram for servlet and deployment descriptor" />
+        <div class="caption">Image 2: Request flow diagram and deployment descriptor example.</div>
+      </div>
+      <p>The client sends either a static request or a dynamic request to Apache Tomcat. The server processes requests differently depending on whether the requested resource is static or requires servlet execution.</p>
+      <div class="code">
+&lt;servlet&gt;
+  &lt;servlet-name&gt;xyz&lt;/servlet-name&gt;
+  &lt;servlet-class&gt;com.dci.bundle.DemoServlet&lt;/servlet-class&gt;
+&lt;/servlet&gt;
+&lt;servlet-mapping&gt;
+  &lt;servlet-name&gt;xyz&lt;/servlet-name&gt;
+  &lt;url-pattern&gt;/anything&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;
+      </div>
+      <div class="panel">
+        <strong>Extra point:</strong> The deployment descriptor (<code>web.xml</code>) maps URL patterns to servlet classes so Tomcat knows which servlet should handle which request.</div>
+    </section>
+
+    <section id="static-request">
+      <h2>Static Request</h2>
+      <p>A static request is sent from the UI (browser) for static content such as HTML files.</p>
+      <p>The server directly searches for the requested file inside the deployed application. If the file is found, it is returned directly to the client.</p>
+      <p>No servlet processing is involved for static resources.</p>
+      <div class="highlight panel">
+        <strong>Important:</strong>
+        <ul>
+          <li>The server must be started and running.</li>
+          <li>The application must be deployed on the server.</li>
+          <li>The requested file must exist in the application.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="dynamic-request">
+      <h2>Dynamic Request</h2>
+      <p>A request requiring processing is called a dynamic request (servlet execution).</p>
+      <ul>
+        <li>When a dynamic request is sent from the UI (client), it reaches the server.</li>
+        <li>The server looks into the deployment configuration inside the <code>web.xml</code> file.</li>
+        <li>In the <code>web.xml</code> file, the server checks for servlet mappings.</li>
+      </ul>
+      <div class="code">
+&lt;servlet-mapping&gt;
+  &lt;servlet-name&gt;xyz&lt;/servlet-name&gt;
+  &lt;url-pattern&gt;/example&lt;/url-pattern&gt;
+&lt;/servlet-mapping&gt;
+      </div>
+      <p>If the URL pattern matches the requested URL, the corresponding servlet name is identified.</p>
+      <div class="code">
+&lt;servlet&gt;
+  &lt;servlet-name&gt;xyz&lt;/servlet-name&gt;
+  &lt;servlet-class&gt;com.dci.bundle.DemoServlet&lt;/servlet-class&gt;
+&lt;/servlet&gt;
+      </div>
+      <p>The server identifies the servlet class, creates its object, and passes the request to the servlet. The servlet then executes the business logic inside <code>service()</code>.</p>
+    </section>
+
+    <section id="servlet-request-response">
+      <h2>ServletRequest and ServletResponse</h2>
+      <div class="image-block">
+        <img src="assets/image3.png" alt="Dynamic request configuration and servlet request definition" />
+        <div class="caption">Image 3: Dynamic request configuration and servlet request definition.</div>
+      </div>
+      <p><strong>ServletRequest</strong> is an interface in the Java Servlet API present in <code>javax.servlet</code> package.</p>
+      <ul>
+        <li>It provides a way for servlets to read data from a client's request.</li>
+        <li>It is implemented by the server (servlet container).</li>
+        <li>The container creates a request object that encapsulates the details of the request sent by the client and passes it to the servlet.</li>
+        <li>It provides methods to obtain parameter values and request attributes.</li>
+      </ul>
+      <div class="image-block">
+        <img src="assets/image4.png" alt="Servlet request, response and PrintWriter notes" />
+        <div class="caption">Image 4: ServletRequest, ServletResponse, and PrintWriter notes.</div>
+      </div>
+      <p><strong>ServletResponse</strong> is an interface in the Java Servlet API present in <code>javax.servlet</code> package.</p>
+      <ul>
+        <li>It defines methods that a servlet can use to send a response back to the client.</li>
+        <li>It is implemented by the server to provide an abstraction for handling servlet responses.</li>
+      </ul>
+      <p><strong>PrintWriter</strong> is a class in the <code>java.io</code> package.</p>
+      <ul>
+        <li>It provides methods for printing formatted text to the browser.</li>
+        <li>In servlet and web development, <code>PrintWriter</code> is frequently used to send HTML or plain text response content from a servlet to the client's browser.</li>
+      </ul>
+    </section>
+
+    <section id="jsp-overview">
+      <h2>Java Server Pages (JSP)</h2>
+      <div class="image-block">
+        <img src="assets/image5.png" alt="JSP overview and JSP tags" />
+        <div class="caption">Image 5: JSP overview, use cases, and JSP tag types.</div>
+      </div>
+      <p><strong>JSP stands for Java Server Pages.</strong></p>
+      <ul>
+        <li>It is a view technology similar to HTML, but provides additional features from the perspective of Java.</li>
+        <li>Using JSP we can process static as well as dynamic requests.</li>
+        <li>It allows the user to write Java logic or code inside a <code>.jsp</code> file.</li>
+        <li>JSP allows embedding Java code inside HTML using special tags.</li>
+        <li>It is mainly used for dynamic content generation.</li>
+      </ul>
+      <h3>JSP Tags</h3>
+      <ol>
+        <li><strong>Directive Tag</strong>
+          <p>It is used to include external resources in the current JSP file.</p>
+          <div class="code"><code>&lt;%@ ... %&gt;</code></div>
+        </li>
+        <li><strong>Declaration Tag</strong>
+          <p>It is used to declare variables and methods inside a JSP file.</p>
+          <div class="code"><code>&lt;%! ... %&gt;</code></div>
+        </li>
+        <li><strong>Expression Tag</strong>
+          <p>It is used to print output directly to the browser. It works like a print statement.</p>
+          <div class="code"><code>&lt;%= ... %&gt;</code></div>
+        </li>
+        <li><strong>Scriptlet Tag</strong>
+          <p>It is used to write java logic including looping statements, conditional statements, etc.</p>
+          <div class="code"><code>&lt;% ... %&gt;</code></div>
+        </li>
+      </ol>
+      <div class="panel">
+        <strong>Extra insight:</strong> JSP pages are internally translated into servlets by the container, so a JSP is effectively a servlet with easier page syntax.</div>
+    </section>
+
+    <section id="request-dispatcher">
+      <h2>RequestDispatcher</h2>
+      <div class="image-block">
+        <img src="assets/image6.png" alt="RequestDispatcher forward and include notes" />
+        <div class="caption">Image 6: RequestDispatcher, forward and include behavior.</div>
+      </div>
+      <p><strong>RequestDispatcher</strong> is an interface in the <code>javax.servlet</code> package.</p>
+      <ul>
+        <li>It is used to forward or include responses to another servlet, JSP, or HTML file.</li>
+        <li>It allows multiple servlets to collaborate in processing a client request.</li>
+        <li>When using <code>RequestDispatcher</code>, the original request URL remains unchanged in the client's browser.</li>
+      </ul>
+      <p>There are two important methods:</p>
+      <ol>
+        <li><code>forward(request, response)</code>
+          <ul>
+            <li>Useful when one servlet performs processing and then forwards the request to another servlet for further processing and response generation.</li>
+            <li>The control of execution is given back to the servlet again, but the request and response objects are no longer available for reuse in the current servlet.</li>
+          </ul>
+        </li>
+        <li><code>include(request, response)</code>
+          <ul>
+            <li>The output of the included resource is included in the response of the current servlet.</li>
+            <li>It is useful for including dynamic content from another servlet or JSP in the current servlet response.</li>
+            <li>The control returns to the current servlet, and the request and response objects remain available for reuse.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section id="http-servlet">
+      <h2>HttpServlet</h2>
+      <div class="image-block">
+        <img src="assets/image7.png" alt="HttpServlet notes and servlet hierarchy diagram" />
+        <div class="caption">Image 7: HttpServlet notes and Servlet class hierarchy.</div>
+      </div>
+      <p><strong>HttpServlet</strong> is a predefined abstract class from the <code>javax.servlet.http</code> package.</p>
+      <ul>
+        <li>It is a specialized version of <code>GenericServlet</code>.</li>
+        <li>It can accept requests only with the HTTP protocol.</li>
+        <li>It provides dedicated methods for specific HTTP operations: <code>doGet()</code>, <code>doPost()</code>, <code>doPut()</code>, <code>doDelete()</code>.</li>
+        <li>Dealing with HTTP-specific features is easier here compared to <code>GenericServlet</code>.</li>
+      </ul>
+    </section>
+
+    <section id="servlet-lifecycle">
+      <h2>Servlet Lifecycle</h2>
+      <div class="image-block">
+        <img src="assets/image8.png" alt="Servlet lifecycle diagram and loading notes" />
+        <div class="caption">Image 8: Servlet lifecycle diagram and loading/instantiation notes.</div>
+      </div>
+      <ol>
+        <li><strong>Loading and Instantiation</strong>
+          <ul>
+            <li>The servlet container loads the servlet class into memory when it receives the first request for the servlet or during server startup.</li>
+            <li>Once loaded, the container instantiates the servlet object.</li>
+            <li>This is a one-time process.</li>
+          </ul>
+        </li>
+        <li><strong>Initialization (<code>init()</code>)</strong>
+          <ul>
+            <li>The container invokes the servlet's <code>init()</code> method only once after instantiation.</li>
+            <li>This is where the servlet initializes resources like database connections or configuration parameters.</li>
+            <li>It is also a one-time process.</li>
+          </ul>
+        </li>
+        <li><strong>Request Handling (<code>service()</code>)</strong>
+          <ul>
+            <li>After initialization, the container calls the <code>service()</code> method for each client request.</li>
+            <li><code>service()</code> determines the request type (for example, GET or POST) and calls the appropriate method such as <code>doGet()</code> or <code>doPost()</code>.</li>
+          </ul>
+        </li>
+        <li><strong>Destruction (<code>destroy()</code>)</strong>
+          <ul>
+            <li>When the servlet is no longer needed (for example, when the server is shutting down), the servlet container invokes the <code>destroy()</code> method.</li>
+            <li>Once <code>destroy()</code> is invoked, the servlet object is destroyed and is no longer available to handle requests.</li>
+          </ul>
+        </li>
+      </ol>
+      <div class="highlight panel">
+        <strong>Extra point:</strong> Lifecycle methods allow servlets to allocate resources once, handle many requests, and then release resources when the servlet is taken out of service.</div>
+    </section>
+
+    <section id="send-redirect">
+      <h2>sendRedirect()</h2>
+      <div class="image-block">
+        <img src="assets/image9.png" alt="sendRedirect, initialization, request handling, and destroy lifecycle notes" />
+        <div class="caption">Image 9: init, service, destroy, and sendRedirect() notes.</div>
+      </div>
+      <p><strong>sendRedirect()</strong> is a method provided by the <code>HttpServletResponse</code> interface.</p>
+      <ul>
+        <li>It redirects the client's browser to a different resource, such as another servlet, a JSP file, or an HTML file, on the server or to an external URL.</li>
+        <li>Unlike <code>RequestDispatcher</code>, <code>sendRedirect()</code> changes the URL visible in the browser address bar.</li>
+        <li>This method is typically used when you want to redirect the user to a different page or resource after processing a request.</li>
+      </ul>
+    </section>
+
+  </main>
+</body>
+</html>
